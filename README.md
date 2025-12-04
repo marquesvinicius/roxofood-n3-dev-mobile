@@ -1,16 +1,54 @@
-# React + Vite
+# Atividade Avaliativa N3 - Mobile Food App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este é um projeto Flutter desenvolvido como parte da Atividade Avaliativa N3. O aplicativo é uma migração de um sistema Web (React) para Mobile, mantendo as funcionalidades de catálogo, carrinho de compras e checkout.
 
-Currently, two official plugins are available:
+## 📱 Sobre o Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+O aplicativo foi desenvolvido utilizando Widgets nativos do Flutter e segue os requisitos acadêmicos propostos:
 
-## React Compiler
+*   **Navegação**: Utiliza Rotas Nomeadas e `BottomNavigationBar`.
+*   **Layout**: Substituição de `div/flex` por `Column`, `Row`, `SizedBox`, `GridView` e `ListView`.
+*   **Gerenciamento de Estado**: Uso de `StatefulWidget` e `InheritedWidget` (CartProvider) para gerenciar o carrinho globalmente.
+*   **Dados**: Réplica exata dos produtos e preços do projeto original.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Como Rodar o Projeto
 
-## Expanding the ESLint configuration
+Como este projeto foi gerado manualmente sem o comando `flutter create` (devido a restrições de ambiente), você precisará restaurar as pastas de plataforma (android, ios, web, etc) antes de rodar.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Restaurar pastas de plataforma**:
+    Abra o terminal na raiz do projeto e execute:
+    ```bash
+    flutter create .
+    ```
+    *Isso irá gerar as pastas `android/`, `ios/`, `macos/`, `web/`, etc., mantendo o código em `lib/`.*
+
+2.  **Instalar dependências**:
+    ```bash
+    flutter pub get
+    ```
+
+3.  **Executar o App**:
+    ```bash
+    flutter run
+    ```
+
+## 📂 Estrutura do Código (`lib/main.dart`)
+
+O código está consolidado em `lib/main.dart` para facilitar a correção acadêmica, contendo:
+
+1.  **Modelos**: Classes `Product` e `CartItem`.
+2.  **Estado**: `CartProvider` (InheritedWidget) e `CartStateContainer`.
+3.  **App**: `MaterialApp` com Configuração de Tema e Rotas.
+4.  **Telas**:
+    *   `LoginPage`: Formulário com validação simples.
+    *   `HomePage`: Gerencia as abas Menu e Carrinho.
+    *   `MenuTab`: Exibição em Grade (`GridView`) dos produtos.
+    *   `CartTab`: Lista Dinâmica (`ListView`) dos itens adicionados.
+    *   `CheckoutPage`: Tela de confirmação de pedido.
+
+## 🎨 Identidade Visual
+
+As cores foram mantidas fielmente ao projeto Web original:
+*   **Primária**: Roxo (`#7E22CE`)
+*   **Fundo**: Cinza Claro (`#F9FAFB`)
+*   **Texto**: Cinza Escuro (`#1F2937`)
